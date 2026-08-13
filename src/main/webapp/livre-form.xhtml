@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head><title>Ajouter un livre</title></h:head>
+<h:body>
+    <h1>Ajouter un livre</h1>
+    <h:form>
+        <h:messages/>
+        <h:panelGrid columns="2">
+            <h:outputLabel for="titre" value="Titre"/>
+            <h:inputText id="titre" value="#{livresBean.nouveauLivre.titre}" required="true"/>
+            <h:outputLabel for="auteur" value="Auteur"/>
+            <h:inputText id="auteur" value="#{livresBean.nouveauLivre.auteur}" required="true"/>
+            <h:outputLabel for="isbn" value="ISBN"/>
+            <h:inputText id="isbn" value="#{livresBean.nouveauLivre.isbn}" required="true"/>
+        </h:panelGrid>
+        <h:commandButton value="Enregistrer" action="#{livresBean.ajouter}"/>
+        <h:link outcome="livres" value="Annuler"/>
+    </h:form>
+</h:body>
+</html>

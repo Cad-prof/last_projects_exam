@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head><title>Livres</title></h:head>
+<h:body>
+    <h1>Catalogue</h1>
+    <h:link outcome="livre-form" value="Ajouter un livre"/> |
+    <h:link outcome="emprunts" value="Emprunts actifs"/>
+    <h:form>
+        <h:messages globalOnly="true"/>
+        <h:dataTable value="#{livresBean.livres}" var="livre" border="1">
+            <h:column><f:facet name="header">Titre</f:facet>#{livre.titre}</h:column>
+            <h:column><f:facet name="header">Auteur</f:facet>#{livre.auteur}</h:column>
+            <h:column><f:facet name="header">ISBN</f:facet>#{livre.isbn}</h:column>
+            <h:column><f:facet name="header">État</f:facet>#{livre.disponible ? 'Disponible' : 'Emprunté'}</h:column>
+        </h:dataTable>
+    </h:form>
+</h:body>
+</html>

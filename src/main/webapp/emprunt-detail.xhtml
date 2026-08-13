@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<f:metadata>
+    <f:viewParam name="id" value="#{empruntDetailBean.id}"/>
+    <f:viewAction action="#{empruntDetailBean.charger}" onPostback="false"/>
+</f:metadata>
+<h:head><title>Détail d'emprunt</title></h:head>
+<h:body>
+    <h1>Détail d'emprunt</h1>
+    <h:panelGroup rendered="#{not empty empruntDetailBean.emprunt}">
+        <h:form>
+            <h:panelGrid columns="2">
+                <h:outputText value="Livre"/><h:outputText value="#{empruntDetailBean.emprunt.livre.titre}"/>
+                <h:outputText value="Membre"/><h:outputText value="#{empruntDetailBean.emprunt.membre.nom}"/>
+                <h:outputLabel for="retour" value="Date de retour"/>
+                <h:inputText id="retour" value="#{empruntDetailBean.emprunt.dateRetour}">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+            </h:panelGrid>
+            <h:commandButton value="Enregistrer" action="#{empruntDetailBean.enregistrer}"/>
+            <h:commandButton value="Marquer retourné" action="#{empruntDetailBean.retourner}"/>
+        </h:form>
+    </h:panelGroup>
+    <h:panelGroup rendered="#{empty empruntDetailBean.emprunt}">Emprunt introuvable.</h:panelGroup>
+    <p><h:link outcome="emprunts" value="Retour aux emprunts"/></p>
+</h:body>
+</html>
