@@ -3,6 +3,7 @@ package com.esi.library.ejb;
 import com.esi.library.dao.EmpruntDao;
 import com.esi.library.dao.LivreDao;
 import com.esi.library.dao.MembreDao;
+import com.esi.library.cdi.Journalise;
 import com.esi.library.entity.Emprunt;
 import com.esi.library.entity.Livre;
 import com.esi.library.entity.Membre;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Stateless
+@Journalise
 public class EmpruntService {
     @Inject private EmpruntDao empruntDao;
     @Inject private LivreDao livreDao;
