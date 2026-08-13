@@ -15,4 +15,20 @@
     <welcome-file-list>
         <welcome-file>livres.xhtml</welcome-file>
     </welcome-file-list>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Gestion des emprunts</web-resource-name>
+            <url-pattern>/emprunt-detail.xhtml</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>LIBRARIAN</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>LibraryRealm</realm-name>
+    </login-config>
+    <security-role>
+        <role-name>LIBRARIAN</role-name>
+    </security-role>
 </web-app>
